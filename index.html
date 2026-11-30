@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Smart Inventory Dashboard</title>
+
+    <link rel="stylesheet" href="styles.css">
+
+</head>
+
+<body>
+
+<h1>💜 Smart Inventory Dashboard</h1>
+
+<div class="welcome">
+
+    <h2>Welcome Back!</h2>
+
+    <p>
+        Inventory & Procurement Management System
+    </p>
+
+</div>
+
+<nav>
+
+    <div class="nav-left">
+
+        <a href="index.html">🏠 Dashboard</a>
+        <a href="products.html">📦 Products</a>
+        <a href="purchases.html">🛒 Purchases</a>
+        <a href="stock.html">📊 Stock</a>
+        <a href="reports.html">📈 Reports</a>
+        <a href="suppliers.html">🚚 Suppliers</a>
+
+    </div>
+
+    <button
+        id="themeButton"
+        class="theme-btn"
+        onclick="toggleTheme()">
+        🌙
+    </button>
+
+</nav>
+
+<div class="dashboard-container">
+
+    <div class="card">
+
+        <h3>📦 Total Products</h3>
+
+        <p id="productCount">0</p>
+
+    </div>
+
+    <div class="card">
+
+        <h3>⚠️ Low Stock Items</h3>
+
+        <p id="lowStockCount">0</p>
+
+    </div>
+
+    <div class="card">
+
+        <h3>📝 Pending Requests</h3>
+
+        <p id="pendingCount">0</p>
+
+    </div>
+
+</div>
+
+<script src="dashboard.js"></script>
+
+</body>
+
+</html>
