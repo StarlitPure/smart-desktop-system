@@ -36,6 +36,54 @@
     </p>
 </div>
 
+ <h1>Smart Inventory & Procuremet - Reporting Board</h1>
+
+  <!-- Summary Cards -->
+  <section class="summary-cards">
+   <div class="cards">
+    <h3>Total Stock Units</h3>
+    <p id="total-units">0</p>
+  </div>
+  <div class="card">
+    <h3>Low-Stock Items</h3>
+    <p id="low-stock-count">0</p>
+  </div>
+  <div class="card">
+    <h3>Pending Requests</h3>
+    <p id="pending-requests-count"></p>
+  </div>
+  </section>
+  
+  <!-- Filter Controls -->
+  <section class="filters">
+    <input type="text" id="search-input"  placeholder="Searh">
+    <select id="category-filter">
+      <option value="all">All Stock Levels</option>reports.html
+    </select>
+    <select id="stock-filter">
+      <option value="all">All Stock Levels</option>
+      <option value="low">Low Stock Only</option>
+    </select>
+    <button id="seed-sample-btn" type="button">Load Sample
+    </section> 
+
+  <!-- Report Table -->
+  <table>
+    <thead>
+      <tr>
+        <th>Product Name</th>
+        <th>Category</th>
+        <th>Quantity</th>
+        <th>Min Stock</th>
+        <th>Status</th>
+      </tr>
+    </thead>
+    <tbody id="report-table-body"></tbody>
+  </table>
+
+  <script type="module" src="reports.js"></script>
+</body>
+</html>
 <script src="dashboard.js"></script>
 
 </body>
