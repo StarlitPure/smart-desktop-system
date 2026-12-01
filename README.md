@@ -24,7 +24,7 @@ The application uses LocalStorage to store data and does not require a backend d
 |----------|----------|
 | Caryn | Dashboard & Navigation (Team Lead) |
 | Razaak | Product Management |
-| Dumi | Purchase Requests |
+| Dumisane | Purchase Requests |
 | Mandisa | Stock Monitoring |
 | Beyonce | Reporting |
 
