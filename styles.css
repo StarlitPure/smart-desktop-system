@@ -10,7 +10,8 @@
 
 }
 
-.dark-mode{
+
+body.dark-mode{
 
     --background:#111018;
     --card:#1e1a2d;
