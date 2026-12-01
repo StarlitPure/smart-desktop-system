@@ -1,42 +1,766 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Purchases</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Purchase</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --card: #ffffff;
+      --header-bg: #1e3a5f;
+      --nav-bg: #ffffff;
+      --nav-hover: #f3e8ff;
+      --nav-active-bg: #d8b4fe;
+      --nav-active-text: #2e1065;
+      --primary: #1e3a5f;
+      --accent: #2563eb;
+      --success: #15803d;
+      --danger: #b91c1c;
+      --border: #d1d5db;
+      --row-border: #e5e7eb;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --input-bg: #ffffff;
+      --readonly-bg: #f9fafb;
+      --readonly-text: #4b5563;
+      --th-bg: #f8fafc;
+      --pill-bg: #e0e7ff;
+      --pill-text: #1e3a8a;
+      --btn-sec-bg: #e5e7eb;
+      --btn-sec-text: #1f2937;
+      --reject-bg: #fef2f2;
+      --reject-border: #fecaca;
+      --alert-err-bg: #fee2e2;
+      --alert-err-text: #991b1b;
+      --alert-err-border: #fca5a5;
+      --alert-ok-bg: #dcfce7;
+      --alert-ok-text: #166534;
+      --alert-ok-border: #86efac;
+      --pending-bg: #fef3c7;
+      --pending-text: #92400e;
+      --approved-bg: #dcfce7;
+      --approved-text: #166534;
+      --rejected-bg: #fee2e2;
+      --rejected-text: #991b1b;
+    }
 
-    <link rel="stylesheet" href="styles.css">
+    [data-theme="dark"] {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --header-bg: #0b1324;
+      --nav-bg: #1e293b;
+      --nav-hover: rgba(192, 132, 252, 0.18);
+      --nav-active-bg: #c084fc;
+      --nav-active-text: #1e1b4b;
+      --primary: #93c5fd;
+      --accent: #3b82f6;
+      --success: #16a34a;
+      --danger: #dc2626;
+      --border: #334155;
+      --row-border: #334155;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --input-bg: #0f172a;
+      --readonly-bg: #162032;
+      --readonly-text: #cbd5e1;
+      --th-bg: #162032;
+      --pill-bg: #1e3a8a;
+      --pill-text: #dbeafe;
+      --btn-sec-bg: #334155;
+      --btn-sec-text: #f1f5f9;
+      --reject-bg: #3b1219;
+      --reject-border: #7f1d1d;
+      --alert-err-bg: #3b1219;
+      --alert-err-text: #fecaca;
+      --alert-err-border: #991b1b;
+      --alert-ok-bg: #0f2e1d;
+      --alert-ok-text: #bbf7d0;
+      --alert-ok-border: #166534;
+      --pending-bg: #451a03;
+      --pending-text: #fde68a;
+      --approved-bg: #052e16;
+      --approved-text: #86efac;
+      --rejected-bg: #450a0a;
+      --rejected-text: #fca5a5;
+    }
+
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body {
+      margin: 0; padding: 24px; background: var(--bg); color: var(--text);
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+    .container { max-width: 1220px; margin: 0 auto; }
+
+    /* Shared Navigation Bar */
+    nav.top-nav {
+      background: var(--nav-bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 16px;
+      margin-bottom: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+    }
+    .nav-left {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+    .nav-left a {
+      text-decoration: none;
+      color: var(--text);
+      font-size: 0.88rem;
+      font-weight: 600;
+      padding: 7px 12px;
+      border-radius: 6px;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+    .nav-left a:hover {
+      background: var(--nav-hover);
+    }
+    .nav-left a.active {
+      background: var(--nav-active-bg);
+      color: var(--nav-active-text);
+    }
+
+    header {
+      background: var(--header-bg); color: #fff; padding: 18px 24px;
+      border: 1px solid var(--border);
+      border-radius: 8px; margin-bottom: 20px; display: flex;
+      justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
+    }
+    header h1 { margin: 0; font-size: 1.2rem; }
+    .toolbar { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .theme-select {
+      width: auto;
+      padding: 8px 12px;
+      border: none;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      background: var(--btn-sec-bg);
+      color: var(--btn-sec-text);
+      cursor: pointer;
+    }
+    .grid { display: grid; grid-template-columns: 360px 1fr; gap: 20px; align-items: start; }
+    @media (max-width: 920px) { .grid { grid-template-columns: 1fr; } }
+    .card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 8px; padding: 18px; box-shadow: 0 1px 2px rgba(0,0,0,0.08);
+      margin-bottom: 20px; transition: background-color 0.2s ease, border-color 0.2s ease;
+    }
+    .card h2 {
+      margin: 0 0 14px; font-size: 1.02rem; color: var(--primary);
+      border-bottom: 1px solid var(--row-border); padding-bottom: 8px;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .count-pill {
+      background: var(--pill-bg); color: var(--pill-text); font-size: 0.76rem;
+      padding: 2px 8px; border-radius: 999px; font-weight: 700;
+    }
+    .form-group { margin-bottom: 12px; }
+    label { display: block; font-size: 0.84rem; font-weight: 600; margin-bottom: 4px; }
+    input, select {
+      width: 100%; padding: 8px 10px; border: 1px solid var(--border);
+      border-radius: 6px; font-size: 0.9rem; background: var(--input-bg); color: var(--text);
+    }
+    input[readonly] { background: var(--readonly-bg); color: var(--readonly-text); }
+    button {
+      padding: 8px 14px; border: none; border-radius: 6px; font-size: 0.85rem;
+      font-weight: 600; cursor: pointer;
+    }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-success { background: var(--success); color: #fff; }
+    .btn-danger { background: var(--danger); color: #fff; }
+    .btn-secondary { background: var(--btn-sec-bg); color: var(--btn-sec-text); }
+    .btn-sm { padding: 5px 10px; font-size: 0.78rem; margin-right: 4px; }
+    .alert {
+      padding: 10px 14px; border-radius: 6px; margin-bottom: 16px;
+      font-size: 0.88rem; display: none;
+    }
+    .alert.error {
+      display: block; background: var(--alert-err-bg);
+      color: var(--alert-err-text); border: 1px solid var(--alert-err-border);
+    }
+    .alert.success {
+      display: block; background: var(--alert-ok-bg);
+      color: var(--alert-ok-text); border: 1px solid var(--alert-ok-border);
+    }
+    .reject-box {
+      display: none; background: var(--reject-bg); border: 1px solid var(--reject-border);
+      border-radius: 6px; padding: 12px; margin-bottom: 14px;
+    }
+    .reject-box.active { display: block; }
+    .reject-controls { display: flex; gap: 8px; margin-top: 8px; flex-wrap: wrap; }
+    .reject-controls input { flex: 1; min-width: 220px; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
+    th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--row-border); vertical-align: middle; }
+    th { background: var(--th-bg); font-weight: 600; color: var(--primary); }
+    .badge {
+      display: inline-block; padding: 3px 8px; border-radius: 999px;
+      font-size: 0.74rem; font-weight: 700;
+    }
+    .status-PENDING { background: var(--pending-bg); color: var(--pending-text); }
+    .status-APPROVED { background: var(--approved-bg); color: var(--approved-text); }
+    .status-REJECTED { background: var(--rejected-bg); color: var(--rejected-text); }
+    .muted { color: var(--muted); font-size: 0.8rem; }
+  </style>
 </head>
 <body>
-
-<h1>🛒 Purchases</h1>
-
-<nav>
-
-    <div class="nav-left">
+  <div class="container">
+    <nav class="top-nav" aria-label="Main navigation">
+      <div class="nav-left">
         <a href="index.html">🏠 Dashboard</a>
         <a href="products.html">📦 Products</a>
-        <a href="purchases.html">🛒 Purchases</a>
+        <a href="purchases.html" class="active" aria-current="page">🛒 Purchases</a>
         <a href="stock.html">📊 Stock</a>
         <a href="reports.html">📈 Reports</a>
         <a href="suppliers.html">🚚 Suppliers</a>
+      </div>
+      <div class="toolbar">
+        <select id="themeSelect" class="theme-select" aria-label="Color theme">
+          <option value="system">Theme: System</option>
+          <option value="light">Theme: Light</option>
+          <option value="dark">Theme: Dark</option>
+        </select>
+      </div>
+    </nav>
+
+    <header>
+      <div>
+        <h1>🛒 Purchases</h1>
+      </div>
+      <div class="toolbar">
+        <button type="button" class="btn-secondary" id="btnRefresh">Refresh</button>
+        <button type="button" class="btn-danger" id="btnReset">Reset Data</button>
+      </div>
+    </header>
+
+    <div id="feedbackBanner" class="alert" role="status"></div>
+
+    <div class="grid">
+      <!-- Left Column: New Purchase Request -->
+      <div>
+        <section class="card">
+          <h2>New Purchase Request</h2>
+          <form id="requestForm" novalidate>
+            <div class="form-group">
+              <label for="productSelect">Product (Shared Records)</label>
+              <select id="productSelect"></select>
+            </div>
+            <div class="form-group">
+              <label for="supplierSelect">Assigned Supplier</label>
+              <select id="supplierSelect">
+                <option value="SUP-001">Supplier 1</option>
+                <option value="SUP-002">Supplier 2</option>
+                <option value="SUP-003">Supplier 3</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="stockInfo">Current Stock / Reorder Level</label>
+              <input id="stockInfo" type="text" readonly />
+            </div>
+            <div class="form-group">
+              <label for="quantityInput">Order Quantity (Positive Integer)</label>
+              <input id="quantityInput" type="number" min="1" step="1" value="50" />
+            </div>
+            <div class="form-group">
+              <label for="requesterInput">Requested By</label>
+              <input id="requesterInput" type="text" value="Clerk_01" />
+            </div>
+            <div class="form-group">
+              <label for="managerInput">Approving Manager</label>
+              <input id="managerInput" type="text" value="Manager_01" />
+            </div>
+            <button type="submit" class="btn-primary" style="width:100%;">Submit Purchase Request</button>
+          </form>
+        </section>
+      </div>
+
+      <!-- Right Column: Stored Purchase Requests & Audit Trail -->
+      <div>
+        <section class="card">
+          <h2>
+            <span>Purchase Requests</span>
+            <span class="count-pill" id="requestCountPill">0 stored</span>
+          </h2>
+
+          <div id="rejectPanel" class="reject-box">
+            <strong id="rejectPanelTitle">Reject Purchase Request</strong>
+            <div class="reject-controls">
+              <input id="rejectReasonInput" type="text" placeholder="Enter rejection reason (e.g., Overstocked / Hold order)" />
+              <button type="button" class="btn-danger" id="btnConfirmReject">Confirm Reject</button>
+              <button type="button" class="btn-secondary" id="btnCancelReject">Cancel</button>
+            </div>
+          </div>
+
+          <div style="overflow-x:auto;">
+            <table id="requestsTable">
+              <thead>
+                <tr>
+                  <th>Request ID</th>
+                  <th>Product</th>
+                  <th>Assigned Supplier</th>
+                  <th>Order Qty</th>
+                  <th>Current Stock</th>
+                  <th>Status</th>
+                  <th>PO / Decision Note</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="requestsTbody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="card">
+          <h2>
+            <span>Audit Trail Log</span>
+            <span class="count-pill" id="auditCountPill">0 events</span>
+          </h2>
+          <div style="overflow-x:auto;">
+            <table>
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Request ID</th>
+                  <th>Action</th>
+                  <th>Transition</th>
+                  <th>Actor</th>
+                  <th>Details</th>
+                  <th>Timestamp (SAST)</th>
+                </tr>
+              </thead>
+              <tbody id="auditTbody"></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
     </div>
+  </div>
 
-    <button class="theme-btn" onclick="toggleTheme()">
-        🌙
-    </button>
+  <script src="purchases.js"></script>
+  <script>
+    // Theme selector (System / Light / Dark) synced across pages
+    const THEME_STORAGE_KEY = "sd_wm01_theme";
+    const LEGACY_THEME_KEY = "theme";
+    const themeSelect = document.getElementById("themeSelect");
+    const systemDarkQuery = window.matchMedia
+      ? window.matchMedia("(prefers-color-scheme: dark)")
+      : { matches: false };
 
-</nav>
+    function resolveEffectiveTheme(mode) {
+      if (mode === "dark") return "dark";
+      if (mode === "light") return "light";
+      return systemDarkQuery.matches ? "dark" : "light";
+    }
 
-<div class="card">
-    <h3>Coming Soon 🚧</h3>
+    function applyThemeMode(mode) {
+      const validMode = ["system", "light", "dark"].includes(mode) ? mode : "system";
+      const effective = resolveEffectiveTheme(validMode);
 
-    <p>
-        The Purchase Requests module will be developed by Learner 3.
-    </p>
-</div>
+      if (effective === "dark") {
+        document.documentElement.setAttribute("data-theme", "dark");
+        document.body.classList.add("dark-mode");
+      } else {
+        document.documentElement.removeAttribute("data-theme");
+        document.body.classList.remove("dark-mode");
+      }
 
-<script src="dashboard.js"></script>
+      themeSelect.value = validMode;
+      try {
+        window.localStorage.setItem(THEME_STORAGE_KEY, validMode);
+        window.localStorage.setItem(LEGACY_THEME_KEY, effective);
+      } catch (err) {}
+    }
 
+    window.toggleTheme = function () {
+      const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+      applyThemeMode(isDark ? "light" : "dark");
+    };
+
+    (function initTheme() {
+      let savedMode = "system";
+      try {
+        const stored = window.localStorage.getItem(THEME_STORAGE_KEY);
+        const legacy = window.localStorage.getItem(LEGACY_THEME_KEY);
+        if (["system", "light", "dark"].includes(stored)) {
+          savedMode = stored;
+        } else if (legacy === "dark" || legacy === "light") {
+          savedMode = legacy;
+        }
+      } catch (err) {}
+      applyThemeMode(savedMode);
+    })();
+
+    themeSelect.addEventListener("change", (e) => {
+      applyThemeMode(e.target.value);
+    });
+
+    if (typeof systemDarkQuery.addEventListener === "function") {
+      systemDarkQuery.addEventListener("change", () => {
+        if (themeSelect.value === "system") {
+          applyThemeMode("system");
+        }
+      });
+    } else if (typeof systemDarkQuery.addListener === "function") {
+      systemDarkQuery.addListener(() => {
+        if (themeSelect.value === "system") {
+          applyThemeMode("system");
+        }
+      });
+    }
+
+    // Standalone fallback if purchases.html is opened without purchases.js in the same directory
+    if (typeof window.PurchaseManager === "undefined") {
+      class ValidationError extends Error { constructor(m) { super(m); this.name = "ValidationError"; } }
+      class DuplicateRequestError extends Error { constructor(m) { super(m); this.name = "DuplicateRequestError"; } }
+      class InvalidTransitionError extends Error { constructor(m) { super(m); this.name = "InvalidTransitionError"; } }
+      const ALLOWED = { PENDING: new Set(["APPROVED", "REJECTED"]), APPROVED: new Set(), REJECTED: new Set() };
+      const KEYS = { PRODUCTS: "sd_wm01_shared_products", SUPPLIERS: "sd_wm01_shared_suppliers", REQUESTS: "sd_wm01_purchase_requests", AUDIT: "sd_wm01_audit_trail" };
+      const PRODUCT_CATALOG = [
+        ["Full Cream Milk 2L", "SUP-001", 8, 20], ["Low Fat Milk 2L", "SUP-001", 24, 15], ["Cheddar Cheese 400g", "SUP-001", 18, 15],
+        ["Gouda Cheese 400g", "SUP-001", 14, 15], ["Salted Butter 500g", "SUP-001", 22, 15], ["Plain Yoghurt 1kg", "SUP-001", 19, 15],
+        ["Strawberry Yoghurt 6-Pack", "SUP-001", 25, 15], ["White Bread 700g", "SUP-002", 12, 25], ["Brown Bread 700g", "SUP-002", 15, 25],
+        ["Hot Dog Rolls 6-Pack", "SUP-002", 20, 15], ["Cornflakes 500g", "SUP-002", 30, 15], ["Rolled Oats 1kg", "SUP-002", 28, 15],
+        ["Weet-Bix 450g", "SUP-002", 22, 15], ["Muesli Crunchy 750g", "SUP-002", 17, 15], ["Instant Maize Porridge 1kg", "SUP-003", 35, 15],
+        ["Peanut Butter Smooth 400g", "SUP-003", 26, 15], ["Strawberry Jam 450g", "SUP-003", 21, 15], ["Apricot Jam 450g", "SUP-003", 19, 15],
+        ["Pure Honey 500g", "SUP-003", 16, 15], ["Chocolate Hazelnut Spread 400g", "SUP-003", 14, 15], ["Super Maize Meal 5kg", "SUP-003", 40, 20],
+        ["White Sugar 2.5kg", "SUP-003", 38, 20], ["Brown Sugar 2kg", "SUP-003", 29, 15], ["Cake Wheat Flour 2.5kg", "SUP-003", 32, 15],
+        ["Self-Raising Flour 1kg", "SUP-003", 24, 15], ["Long Grain Parboiled Rice 2kg", "SUP-003", 42, 20], ["Basmati Rice 2kg", "SUP-003", 21, 15],
+        ["Spaghetti Pasta 500g", "SUP-002", 36, 15], ["Macaroni Pasta 500g", "SUP-002", 34, 15], ["Instant Noodles Chicken 5-Pack", "SUP-002", 45, 20],
+        ["Sunflower Cooking Oil 2L", "SUP-003", 5, 15], ["Olive Oil Extra Virgin 750ml", "SUP-003", 16, 12], ["Tomato Sauce 700ml", "SUP-002", 33, 15],
+        ["Tangy Mayonnaise 750g", "SUP-002", 27, 15], ["Peri-Peri Sauce 250ml", "SUP-002", 23, 15], ["Chutney Fruit 470g", "SUP-002", 25, 15],
+        ["Worcestershire Sauce 250ml", "SUP-002", 19, 12], ["White Spirit Vinegar 750ml", "SUP-003", 30, 15], ["Fine Table Salt 1kg", "SUP-003", 44, 15],
+        ["Black Pepper Ground 100g", "SUP-003", 22, 12], ["Baked Beans in Tomato Sauce 410g", "SUP-002", 48, 20], ["Pilchards in Tomato Sauce 400g", "SUP-002", 41, 20],
+        ["Shredded Tuna in Water 170g", "SUP-002", 35, 15], ["Whole Kernel Sweetcorn 410g", "SUP-002", 29, 15], ["Chopped Peeled Tomatoes 400g", "SUP-002", 37, 15],
+        ["Chickpeas in Brine 400g", "SUP-002", 24, 15], ["Butter Beans 410g", "SUP-002", 26, 15], ["Peach Slices in Syrup 410g", "SUP-002", 20, 15],
+        ["Cream of Mushroom Soup Can 400g", "SUP-002", 18, 15], ["Beef Gravy Powder 250g", "SUP-003", 25, 15], ["Rooibos Tea Bags 80s", "SUP-001", 39, 15],
+        ["Ceylon Black Tea Bags 100s", "SUP-001", 31, 15], ["Instant Coffee Granules 200g", "SUP-001", 27, 15], ["Hot Chocolate Powder 500g", "SUP-001", 20, 15],
+        ["Orange Fruit Juice 1L", "SUP-001", 34, 15], ["Apple Fruit Juice 1L", "SUP-001", 30, 15], ["Cola Soft Drink 2L", "SUP-001", 50, 20],
+        ["Lemonade Soft Drink 2L", "SUP-001", 42, 20], ["Still Mineral Water 1.5L", "SUP-001", 55, 25], ["Sparkling Mineral Water 1.5L", "SUP-001", 38, 20],
+        ["Large Free-Range Eggs 18-Pack", "SUP-001", 24, 15], ["Potatoes Washed Bag 2kg", "SUP-001", 32, 15], ["Brown Onions Bag 1kg", "SUP-001", 35, 15],
+        ["Fresh Tomatoes 1kg", "SUP-001", 22, 15], ["Carrots Bag 1kg", "SUP-001", 28, 15], ["Green Peppers 3-Pack", "SUP-001", 19, 15],
+        ["Bananas Bunch 1kg", "SUP-001", 26, 15], ["Red Apples Bag 1.5kg", "SUP-001", 30, 15], ["Margarine Tub 500g", "SUP-001", 25, 15],
+        ["Feta Cheese Herb 200g", "SUP-001", 17, 12], ["Frozen Chicken Breasts 1kg", "SUP-001", 23, 15], ["Frozen Mixed Vegetables 1kg", "SUP-001", 34, 15],
+        ["Frozen Potato Chips 1kg", "SUP-001", 37, 15], ["Frozen Fish Fingers 400g", "SUP-001", 21, 15], ["Beef Boerewors 500g", "SUP-001", 18, 15],
+        ["Streaky Bacon 200g", "SUP-001", 20, 15], ["Viennas Smoked 500g", "SUP-001", 24, 15], ["Vanilla Ice Cream Tub 2L", "SUP-001", 16, 12],
+        ["Frozen Puff Pastry 400g", "SUP-002", 19, 12], ["Beef Burger Patties 4-Pack", "SUP-001", 22, 15], ["Salted Potato Chips 125g", "SUP-002", 46, 20],
+        ["Cheese & Onion Chips 125g", "SUP-002", 43, 20], ["Salted Peanuts 250g", "SUP-002", 29, 15], ["Marie Biscuits 200g", "SUP-002", 38, 15],
+        ["Choc Chip Cookies 200g", "SUP-002", 33, 15], ["Cream Crackers 200g", "SUP-002", 27, 15], ["Milk Chocolate Slab 80g", "SUP-002", 40, 15],
+        ["Dark Chocolate Slab 80g", "SUP-002", 26, 15], ["Fruit Pastilles 120g", "SUP-002", 31, 15], ["Microwave Popcorn Butter 3-Pack", "SUP-002", 25, 15],
+        ["Washing Powder 2kg", "SUP-003", 32, 15], ["Liquid Laundry Detergent 1.5L", "SUP-003", 24, 15], ["Fabric Softener Lavender 2L", "SUP-003", 28, 15],
+        ["Dishwashing Liquid Lemon 750ml", "SUP-003", 41, 15], ["All-Purpose Surface Cleaner 750ml", "SUP-003", 30, 15], ["Thick Bleach 750ml", "SUP-003", 35, 15],
+        ["Toilet Rolls 9-Pack", "SUP-003", 45, 20], ["Kitchen Paper Towels 2-Pack", "SUP-003", 33, 15], ["Heavy Duty Refuse Bags 20s", "SUP-003", 37, 15],
+        ["Kitchen Sponges 3-Pack", "SUP-003", 29, 15], ["Fluoride Toothpaste 100ml", "SUP-003", 44, 15], ["Medium Bristle Toothbrush", "SUP-003", 36, 15],
+        ["Antibacterial Bar Soap 175g", "SUP-003", 50, 20], ["Moisturising Body Wash 400ml", "SUP-003", 25, 15], ["Everyday Shampoo 400ml", "SUP-003", 27, 15],
+        ["Nourishing Conditioner 400ml", "SUP-003", 23, 15], ["Roll-On Deodorant 50ml", "SUP-003", 39, 15], ["Cocoa Butter Body Lotion 400ml", "SUP-003", 28, 15],
+        ["Petroleum Jelly 250ml", "SUP-003", 34, 15], ["Facial Tissues Box 100s", "SUP-003", 31, 15], ["Baking Powder 200g", "SUP-003", 26, 12],
+        ["Instant Dry Yeast 10g", "SUP-003", 42, 15], ["Vanilla Essence 100ml", "SUP-003", 20, 12], ["Custard Powder 250g", "SUP-003", 24, 12],
+        ["Chicken Stock Cubes 12s", "SUP-003", 38, 15], ["Beef Stock Cubes 12s", "SUP-003", 35, 15], ["Dry Dog Food Pellets 3kg", "SUP-003", 19, 12],
+        ["Canned Cat Food 400g", "SUP-003", 27, 15], ["Aluminium Foil Roll 10m", "SUP-003", 30, 15], ["Cling Wrap Film 30m", "SUP-003", 28, 15]
+      ];
+      window.PurchaseManager = class {
+        constructor() {
+          const mem = new Map();
+          this.memStore = { getItem: (k) => mem.has(k) ? mem.get(k) : null, setItem: (k, v) => mem.set(k, String(v)), removeItem: (k) => mem.delete(k) };
+          try {
+            window.localStorage.setItem("__sd_wm01_test__", "1");
+            window.localStorage.removeItem("__sd_wm01_test__");
+            this.storage = window.localStorage;
+          } catch { this.storage = this.memStore; }
+        }
+        _nowSast() {
+          const sastMs = Date.now() + 2 * 60 * 60 * 1000;
+          return new Date(sastMs).toISOString().replace("T", " ").replace(/\.\d{3}Z$/, " SAST");
+        }
+        _read(k, fb = []) { try { const r = this.storage.getItem(k); return r ? JSON.parse(r) : fb; } catch { return fb; } }
+        _write(k, v) { try { this.storage.setItem(k, JSON.stringify(v)); } catch { this.memStore.setItem(k, JSON.stringify(v)); } }
+        ensureSharedRecords() {
+          const existing = this._read(KEYS.PRODUCTS, null);
+          const hasGenericNames = Array.isArray(existing) && existing.some((p) => String(p.productName).startsWith("Retail Product "));
+          if (existing && !hasGenericNames && this._read(KEYS.SUPPLIERS, null)) return;
+          const suppliers = [
+            { supplierId: "SUP-001", supplierName: "Supplier 1" },
+            { supplierId: "SUP-002", supplierName: "Supplier 2" },
+            { supplierId: "SUP-003", supplierName: "Supplier 3" }
+          ];
+          const products = PRODUCT_CATALOG.map(([productName, supplierId, currentStock, reorderLevel], idx) => ({
+            productId: `PRD-${String(idx + 1).padStart(3, "0")}`,
+            productName,
+            supplierId,
+            currentStock,
+            reorderLevel
+          }));
+          this._write(KEYS.SUPPLIERS, suppliers);
+          this._write(KEYS.PRODUCTS, products);
+          if (!this.storage.getItem(KEYS.REQUESTS)) this._write(KEYS.REQUESTS, []);
+          if (!this.storage.getItem(KEYS.AUDIT)) this._write(KEYS.AUDIT, []);
+        }
+        resetAllData() {
+          Object.values(KEYS).forEach((k) => this.storage.removeItem(k));
+          this.ensureSharedRecords();
+        }
+        getSharedProducts() { this.ensureSharedRecords(); return this._read(KEYS.PRODUCTS, []); }
+        getSharedSuppliers() { this.ensureSharedRecords(); return this._read(KEYS.SUPPLIERS, []); }
+        getRequests() { return this._read(KEYS.REQUESTS, []); }
+        getAuditLogs() { return this._read(KEYS.AUDIT, []); }
+        _audit(requestId, action, fromStatus, toStatus, actor, notes) {
+          const logs = this.getAuditLogs();
+          logs.push({ auditId: logs.length + 1, requestId, action, fromStatus, toStatus, actor, notes, timestamp: this._nowSast() });
+          this._write(KEYS.AUDIT, logs);
+        }
+        createPendingRequest(productId, quantity, requestedBy, supplierIdOverride = null) {
+          this.ensureSharedRecords();
+          const product = this.getSharedProducts().find((p) => p.productId === productId);
+          if (!product) throw new ValidationError(`Invalid product '${productId}'.`);
+          const supplier = this.getSharedSuppliers().find((s) => s.supplierId === (supplierIdOverride || product.supplierId));
+          if (!supplier) throw new ValidationError("Select Supplier 1, Supplier 2, or Supplier 3.");
+          if (typeof quantity !== "number" || !Number.isInteger(quantity) || quantity <= 0) throw new ValidationError("Order quantity must be a positive whole integer greater than zero.");
+          if (!requestedBy || !requestedBy.trim()) throw new ValidationError("Requester ID is required.");
+          const requests = this.getRequests();
+          const dup = requests.find((r) => r.productId === productId && r.status === "PENDING");
+          if (dup) throw new DuplicateRequestError(`${dup.requestId} is already PENDING for ${productId}.`);
+          const requestId = `PR-${String(requests.length + 1).padStart(3, "0")}`;
+          const now = this._nowSast();
+          const req = { requestId, poNumber: null, productId: product.productId, supplierId: supplier.supplierId, quantity, status: "PENDING", requestedBy: requestedBy.trim(), reviewedBy: null, rejectionReason: null, createdAt: now, updatedAt: now };
+          requests.push(req);
+          this._write(KEYS.REQUESTS, requests);
+          this._audit(requestId, "CREATE_PENDING", null, "PENDING", requestedBy.trim(), `Created PENDING request for ${product.productId} — ${product.productName} (${supplier.supplierName}, qty=${quantity}).`);
+          return req;
+        }
+        _transition(requestId, targetStatus, actor, action, notes, extra = {}) {
+          const requests = this.getRequests();
+          const idx = requests.findIndex((r) => r.requestId === requestId);
+          if (idx === -1) throw new ValidationError(`Request not found: ${requestId}`);
+          const cur = requests[idx];
+          if (!(ALLOWED[cur.status] || new Set()).has(targetStatus)) throw new InvalidTransitionError(`Cannot transition ${requestId} from ${cur.status} to ${targetStatus}.`);
+          const upd = { ...cur, ...extra, status: targetStatus, updatedAt: this._nowSast() };
+          requests[idx] = upd;
+          this._write(KEYS.REQUESTS, requests);
+          this._audit(requestId, action, cur.status, targetStatus, actor, notes);
+          return upd;
+        }
+        approveRequest(requestId, managerId) {
+          if (!managerId || !managerId.trim()) throw new ValidationError("Manager ID is required.");
+          const poNumber = `PO-2026-${String(this.getRequests().filter((r) => r.poNumber !== null).length + 1).padStart(4, "0")}`;
+          return this._transition(requestId, "APPROVED", managerId.trim(), "APPROVE_REQUEST", `Approved by ${managerId.trim()} (${poNumber}). Stock unchanged.`, { poNumber, reviewedBy: managerId.trim() });
+        }
+        rejectRequest(requestId, managerId, reason) {
+          if (!managerId || !managerId.trim()) throw new ValidationError("Manager ID is required.");
+          if (!reason || !reason.trim()) throw new ValidationError("Rejection reason is required.");
+          return this._transition(requestId, "REJECTED", managerId.trim(), "REJECT_REQUEST", `Rejected by ${managerId.trim()}: ${reason.trim()}`, { reviewedBy: managerId.trim(), rejectionReason: reason.trim() });
+        }
+      };
+    }
+
+    const manager = new PurchaseManager();
+    manager.ensureSharedRecords();
+
+    const banner = document.getElementById("feedbackBanner");
+    const productSelect = document.getElementById("productSelect");
+    const supplierSelect = document.getElementById("supplierSelect");
+    const stockInfo = document.getElementById("stockInfo");
+    const quantityInput = document.getElementById("quantityInput");
+    const rejectPanel = document.getElementById("rejectPanel");
+    const rejectReasonInput = document.getElementById("rejectReasonInput");
+    let pendingRejectRequestId = null;
+
+    function showBanner(msg, type = "success") {
+      banner.textContent = msg;
+      banner.className = `alert ${type}`;
+    }
+
+    function getSupplierLabel(supplierId) {
+      const found = manager.getSharedSuppliers().find((s) => s.supplierId === supplierId);
+      return found ? found.supplierName : supplierId;
+    }
+
+    function populateSupplierSelect() {
+      const suppliers = manager.getSharedSuppliers();
+      const currentReqSup = supplierSelect.value;
+      supplierSelect.innerHTML = suppliers
+        .map((s) => `<option value="${s.supplierId}">${s.supplierName}</option>`)
+        .join("");
+      if (suppliers.some((s) => s.supplierId === currentReqSup)) {
+        supplierSelect.value = currentReqSup;
+      }
+    }
+
+    function renderProductSelector() {
+      const products = manager.getSharedProducts();
+      const selectedBefore = productSelect.value || "PRD-001";
+      productSelect.innerHTML = products
+        .map((p) => `<option value="${p.productId}">${p.productId} — ${p.productName}</option>`)
+        .join("");
+
+      productSelect.value = products.some((p) => p.productId === selectedBefore)
+        ? selectedBefore
+        : products[0].productId;
+
+      syncSelectedProductDetails();
+    }
+
+    function syncSelectedProductDetails() {
+      const product = manager.getSharedProducts().find((p) => p.productId === productSelect.value);
+      if (!product) return;
+      supplierSelect.value = product.supplierId;
+      stockInfo.value = `${product.currentStock} units on hand (Reorder level: ${product.reorderLevel})`;
+    }
+
+    function rerender() {
+      populateSupplierSelect();
+      renderProductSelector();
+
+      const productsById = Object.fromEntries(manager.getSharedProducts().map((p) => [p.productId, p]));
+      const requests = manager.getRequests();
+      const reqTbody = document.getElementById("requestsTbody");
+      document.getElementById("requestCountPill").textContent = `${requests.length} stored`;
+
+      if (requests.length === 0) {
+        reqTbody.innerHTML = `<tr><td colspan="8">No purchase requests stored yet. Submit a request on the left to add one.</td></tr>`;
+      } else {
+        reqTbody.innerHTML = requests.map((r) => {
+          const prod = productsById[r.productId];
+          const currentStock = prod ? `${prod.currentStock} units` : "—";
+          const productLabel = prod ? `${r.productId} — ${prod.productName}` : r.productId;
+          const supplierLabel = getSupplierLabel(r.supplierId);
+
+          const actionCell = r.status === "PENDING"
+            ? `<button type="button" class="btn-success btn-sm" onclick="onApprove('${r.requestId}')">Approve</button>
+               <button type="button" class="btn-danger btn-sm" onclick="openRejectPanel('${r.requestId}')">Reject</button>`
+            : `<span class="muted">Closed</span>`;
+
+          const noteCell = r.status === "APPROVED"
+            ? `<strong>${r.poNumber}</strong> (by ${r.reviewedBy})`
+            : r.status === "REJECTED"
+              ? `Rejected by ${r.reviewedBy}: ${r.rejectionReason}`
+              : `Awaiting approval (by ${r.requestedBy})`;
+
+          return `
+            <tr>
+              <td><strong>${r.requestId}</strong></td>
+              <td>${productLabel}</td>
+              <td>${supplierLabel}</td>
+              <td>${r.quantity}</td>
+              <td>${currentStock}</td>
+              <td><span class="badge status-${r.status}">${r.status}</span></td>
+              <td>${noteCell}</td>
+              <td>${actionCell}</td>
+            </tr>
+          `;
+        }).join("");
+      }
+
+      const logs = manager.getAuditLogs();
+      document.getElementById("auditCountPill").textContent = `${logs.length} events`;
+      const auditTbody = document.getElementById("auditTbody");
+      auditTbody.innerHTML = logs.length === 0
+        ? `<tr><td colspan="7">No audit records yet.</td></tr>`
+        : logs.map((l) => `
+            <tr>
+              <td>${l.auditId}</td>
+              <td>${l.requestId}</td>
+              <td><code>${l.action}</code></td>
+              <td>${l.fromStatus || "NONE"} &rarr; ${l.toStatus}</td>
+              <td>${l.actor}</td>
+              <td>${l.notes}</td>
+              <td>${l.timestamp}</td>
+            </tr>
+          `).join("");
+    }
+
+    productSelect.addEventListener("change", syncSelectedProductDetails);
+
+    document.getElementById("requestForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      try {
+        const rawQty = quantityInput.value.trim();
+        const parsedQty = rawQty === "" ? NaN : Number(rawQty);
+        const requester = document.getElementById("requesterInput").value;
+        const created = manager.createPendingRequest(
+          productSelect.value,
+          parsedQty,
+          requester,
+          supplierSelect.value
+        );
+        const prod = manager.getSharedProducts().find((p) => p.productId === created.productId);
+        showBanner(
+          `Stored ${created.requestId} for ${created.productId} — ${prod ? prod.productName : ""} (${getSupplierLabel(created.supplierId)}, Qty: ${created.quantity}) with status PENDING.`,
+          "success"
+        );
+        rerender();
+      } catch (err) {
+        showBanner(`${err.name}: ${err.message}`, "error");
+      }
+    });
+
+    window.onApprove = (requestId) => {
+      try {
+        const mgr = document.getElementById("managerInput").value;
+        const updated = manager.approveRequest(requestId, mgr);
+        if (pendingRejectRequestId === requestId) {
+          closeRejectPanel();
+        }
+        showBanner(`${updated.requestId} APPROVED (${updated.poNumber}). Stock remains unchanged until delivery.`, "success");
+        rerender();
+      } catch (err) {
+        showBanner(`${err.name}: ${err.message}`, "error");
+      }
+    };
+
+    window.openRejectPanel = (requestId) => {
+      pendingRejectRequestId = requestId;
+      document.getElementById("rejectPanelTitle").textContent = `Reject Purchase Request ${requestId}`;
+      rejectReasonInput.value = "Seasonal demand drop; hold reorder";
+      rejectPanel.classList.add("active");
+      rejectReasonInput.focus();
+    };
+
+    function closeRejectPanel() {
+      pendingRejectRequestId = null;
+      rejectReasonInput.value = "";
+      rejectPanel.classList.remove("active");
+    }
+
+    document.getElementById("btnConfirmReject").addEventListener("click", () => {
+      if (!pendingRejectRequestId) return;
+      try {
+        const mgr = document.getElementById("managerInput").value;
+        const updated = manager.rejectRequest(pendingRejectRequestId, mgr, rejectReasonInput.value);
+        closeRejectPanel();
+        showBanner(`${updated.requestId} REJECTED. Stock remains unchanged.`, "success");
+        rerender();
+      } catch (err) {
+        showBanner(`${err.name}: ${err.message}`, "error");
+      }
+    });
+
+    document.getElementById("btnCancelReject").addEventListener("click", closeRejectPanel);
+
+    document.getElementById("btnRefresh").addEventListener("click", () => {
+      closeRejectPanel();
+      rerender();
+      const count = manager.getRequests().length;
+      showBanner(`Refreshed Purchase Requests from storage (${count} stored request${count === 1 ? "" : "s"}).`, "success");
+    });
+
+    document.getElementById("btnReset").addEventListener("click", () => {
+      closeRejectPanel();
+      manager.resetAllData();
+      quantityInput.value = "50";
+      productSelect.value = "PRD-001";
+      rerender();
+      showBanner("Data reset complete: restored 120 grocery products, 3 suppliers, and cleared Purchase Requests.", "success");
+    });
+
+    rerender();
+  </script>
 </body>
 </html>
