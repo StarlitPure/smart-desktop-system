@@ -117,7 +117,7 @@ nav a:hover{
 
     background:var(--card);
 
-    width:260px;
+    width:305px;
 
     padding:25px;
 
@@ -153,4 +153,8 @@ nav a:hover{
     width:500px;
     margin:50px auto;
 
+}
+
+.card-inventory {
+    width: 100%;
 }

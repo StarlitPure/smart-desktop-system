@@ -1,100 +1,108 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Stock</title>
 
     <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="bootstrap-min.css">
 </head>
+
 <body>
 
-<h1>📊 Stock Monitoring</h1>
+    <h1>📊 Stock Monitoring</h1>
 
-<nav>
+    <nav>
 
-    <div class="nav-left">
-        <a href="index.html">🏠 Dashboard</a>
-        <a href="products.html">📦 Products</a>
-        <a href="purchases.html">🛒 Purchases</a>
-        <a href="stock.html">📊 Stock</a>
-        <a href="reports.html">📈 Reports</a>
-        <a href="suppliers.html">🚚 Suppliers</a>
+        <div class="nav-left">
+            <a href="index.html">🏠 Dashboard</a>
+            <a href="products.html">📦 Products</a>
+            <a href="purchases.html">🛒 Purchases</a>
+            <a href="stock.html">📊 Stock</a>
+            <a href="reports.html">📈 Reports</a>
+            <a href="suppliers.html">🚚 Suppliers</a>
+        </div>
+
+        <button class="theme-btn" onclick="toggleTheme()">
+            🌙
+        </button>
+
+    </nav>
+
+    <div class="row">
+        <div class="col-md-3 d-flex flex-column align-items-end">
+            <div class="card mb-3">
+                <div class="card-body">
+                    <h3>Stock Summary</h3>
+                    <p>Total Products: 4</p>
+                    <p>Low Stock Threshold: 10</p>
+                </div>
+            </div>
+
+            <div class="card mb-3">
+                <div class="card-body">
+                    <h3>Movement History</h3>
+                    <table id="historyTable">
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="card card-inventory">
+
+                <h3>Current Inventory</h3>
+
+                <table id="stockTable">
+                </table>
+
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card">
+
+                <h3>Stock Adjustment</h3>
+
+                <label>Product</label>
+
+                <select id="product">
+                    <option>Laptop</option>
+                    <option>Monitor</option>
+                    <option>Keyboard</option>
+                    <option>Mouse</option>
+                </select>
+
+                <br><br>
+
+                <label>Movement</label>
+
+                <select id="movement">
+                    <option>Receive</option>
+                    <option>Issue</option>
+                </select>
+
+                <br><br>
+
+                <label>Quantity</label>
+
+                <input type="number" id="quantity">
+
+                <br><br>
+
+                <button onclick="updateStock()">
+                    Update Stock
+                </button>
+
+                <p id="message"></p>
+
+            </div>
+        </div>
     </div>
 
-    <button class="theme-btn" onclick="toggleTheme()">
-        🌙
-    </button>
-
-</nav>
-
-<div class="card">
-
-    <h3>Stock Summary</h3>
-
-    <p>Total Products: 4</p>
-
-    <p>Low Stock Threshold: 10</p>
-
-</div>
-
-<div class="card">
-
-    <h3>Stock Adjustment</h3>
-
-    <label>Product</label>
-
-    <select id="product">
-        <option>Laptop</option>
-        <option>Monitor</option>
-        <option>Keyboard</option>
-        <option>Mouse</option>
-    </select>
-
-    <br><br>
-
-    <label>Movement</label>
-
-    <select id="movement">
-        <option>Receive</option>
-        <option>Issue</option>
-    </select>
-
-    <br><br>
-
-    <label>Quantity</label>
-
-    <input type="number" id="quantity">
-
-    <br><br>
-
-    <button onclick="updateStock()">
-        Update Stock
-    </button>
-
-    <p id="message"></p>
-
-</div>
-
-<div class="card">
-
-    <h3>Current Inventory</h3>
-
-    <table id="stockTable">
-    </table>
-
-</div>
-
-<div class="card">
-
-    <h3>Movement History</h3>
-
-    <table id="historyTable">
-    </table>
-
-</div>
-
-<script src="stock.js"></script>
+    <script src="stock.js"></script>
 
 </body>
+
 </html>
