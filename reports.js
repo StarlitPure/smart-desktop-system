@@ -9,8 +9,8 @@ const pendingRequestsCountEl = document.getElementById("pending-requests-count")
 const searchInput = document.getElementById("search-input");
 const categoryFilter = document.getElementById("category-filter");
 const stockFilter = document.getElementById("stock-filter");
-const seedSamleBtn = document.getElementById("seed-sample-bth");
-const reportTablebody = document.getElementById("report-tablet-body");
+const seedSamleBtn = document.getElementById("seed-sample-btn");
+const reportTablebody = document.getElementById("report-table-body");
 
 //Sample date for testing & demonstration 
 const sampleProducts = [
@@ -43,7 +43,7 @@ function populateCategories(products) {
     const categories = [...new Set(products.map((p) => p.category).filter(Boolean))];
 
     categoryFilter.innerHTML = "";
-    const defaulOption = document.createElement("option");
+    const defaultOption = document.createElement("option");
     defaultOption.value = "all"
     defaultOption.textContent = "All Category";
     categoryFilter.appendChild(defaultOption);
@@ -55,7 +55,7 @@ function populateCategories(products) {
       categoryFilter.appendChild(option);
     });
 
-    if (categories.includes(currentselection)) {
+    if (categories.includes(currentSelection)) {
       categoryFilter.value = currentSelection;
     }
 }
@@ -71,7 +71,7 @@ function updateSummaryCards(products,purchases) {
   );
 
   totalUnitsEl.textContent = totalUnits;
-  lowStockCount.textContent = lowStockItems.length;
+  lowStockCountEl.textContent = lowStockItems.length;
   pendingRequestsCountEl.textContent = pendingRequests.length 
 }
 
@@ -140,9 +140,9 @@ function refreshReport() {
 }
 
 //Even Listeners
-searchInput.addEventListener("input, refreshReport");
-categoryFilter.addEventListener("change, refreshReport");
-stockFilter.addEventListener("changr, refreshReport");
+searchInput.addEventListener("input", refreshReport);
+categoryFilter.addEventListener("change", refreshReport);
+stockFilter.addEventListener("change", refreshReport);
 
 if (seedSamleBtn) {
     seedSamleBtn.addEventListener("click", () => {
